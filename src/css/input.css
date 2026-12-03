@@ -1,1 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap");
 @import "tailwindcss";
+@theme {
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-s: 1rem;
+  --spacing-m: 1.5rem;
+  --spacing-l: 2rem;
+  --spacing-xl: 2.5rem;
+  --spacing-2xl: 5rem;
+  /* Fonts */
+  --font-heading: "Philosopher", sans-serif;
+  --font-special: "Titillium Web", sans-serif;
+  --font-body: "Oxygen", sans-serif;
+  /* Colors */
+  --color-green: #44e20b;
+  --color-red: #e2240b;
+  --color-primary: #d97706;
+  --color-secondary: #0c5bd0;
+  --color-bcg-main: #f9fafb;
+  --color-bcg-secondary: #374151;
+}
