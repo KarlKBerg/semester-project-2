@@ -1,0 +1,48 @@
+import { getToken, removeToken } from "../storage/storage.js";
+const API_KEY = "163144e0-28b1-43f5-b65e-a87870a9474e";
+export const BASE_URL = "https://v2.api.noroff.dev/";
+async function apiClient(endpoint, options = {}) {
+  const { body, ...customOptions } = options;
+  const accessToken = getToken();
+  const headers = {
+    "Content-type": "application/json",
+    "X-Noroff-API-Key": API_KEY,
+  };
+  if (accessToken) {
+    headers.Authorization = `Bearer ${accessToken}`;
+  }
+
+  const config = {
+    method: body ? "POST" : "GET",
+    ...customOptions,
+    headers: {
+      ...headers,
+      ...customOptions.headers,
+    },
+  };
+
+  if (body) {
+    config.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(BASE_URL + endpoint, config);
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    if (response.status === 401) {
+      removeToken();
+    }
+    throw new Error(errorData.errors?.[0]?.message || "An API error occured");
+  }
+
+  if (response - status === 204) {
+    return null;
+  }
+  return await response.json;
+}
+
+export const get = (endpoint) => apiClient(endpoint);
+export const post = (endpoint, body) => apiClient(endpoint, { body });
+export const put = (endpoint, body) =>
+  apiClient(endpoint, { method: "PUT", body });
+export const del = (endpoint) => apiClient(endpoint, { method: "DELETE" });
