@@ -8,10 +8,20 @@
   --spacing-l: 2rem;
   --spacing-xl: 2.5rem;
   --spacing-2xl: 5rem;
+  /* Border-radius */
+  --radius-md: 1rem;
   /* Fonts */
   --font-heading: "Philosopher", sans-serif;
   --font-special: "Titillium Web", sans-serif;
   --font-body: "Oxygen", sans-serif;
+  /* Font size */
+  --text-2xs: 12px;
+  --text-xs: 14px;
+  --text-s: 16px;
+  --text-m: 18px;
+  --text-l: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
   /* Colors */
   --color-green: #44e20b;
   --color-red: #e2240b;
@@ -19,4 +29,7 @@
   --color-secondary: #0c5bd0;
   --color-bcg-main: #f9fafb;
   --color-bcg-secondary: #374151;
+  /* Breakpoints */
+  --breakpoint-2xs: 320px;
+  --breakpoint-xs: 480px;
 }
