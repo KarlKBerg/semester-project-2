@@ -39,16 +39,3 @@ export function checkTime(endsAt) {
   }
   return lessThanOneHour;
 }
-
-export function checkExpired(endsAt) {
-  let expired = false;
-
-  const expDate = new Date(endsAt);
-  const currentDate = new Date();
-
-  const diffInMs = expDate - currentDate;
-  if (diffInMs < 0) {
-    expired = true;
-  }
-  return expired;
-}
