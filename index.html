@@ -13,7 +13,7 @@
   </head>
   <body class="bg-bcg-main font-body flex flex-col gap-xl">
     <header
-      class="flex justify-between items-center px-xs bg-bcg-secondary font-special"
+      class="flex justify-between items-center px-xs md:px-2xl bg-bcg-secondary font-special"
     >
       <div id="logo" class="flex gap-xs items-center text-white">
         <svg
@@ -49,10 +49,18 @@
         </div>
       </div>
 
+      <div id="search-bar">
+        <input
+          type="search"
+          placeholder="Search..."
+          class="hidden min-w-xl rounded-md bg-white text-s text-black outline-0 xs:block xs:px-s sm:w-90"
+        />
+      </div>
+
       <button id="mobile-menu-btn" class="xs:hidden text-2xl text-white">
         <i class="fa-sharp-duotone fa-regular fa-bars"></i>
       </button>
-      <nav class="hidden xs:block">
+      <nav class="hidden text-white font-special text-m font-semibold xs:block">
         <a href="login.html">Log in</a>
       </nav>
     </header>
@@ -63,24 +71,31 @@
       <h2 class="text-xl font-semibold">Menu</h2>
       <a href="login.html">Log in</a>
     </div>
-    <main class="px-xs">
+    <main class="px-xs md:px-xl lg:px-2xl">
       <div id="all-listings">
         <div
           id="all-listings-header"
           class="flex flex-col gap-xs xs:flex-row justify-between"
         >
-          <h2 class="text-m font-semibold font-special mb-xs">All listings</h2>
+          <h2
+            class="text-m font-semibold font-special mb-xs md:text-l lg:text-xl"
+          >
+            All listings
+          </h2>
           <div id="sort-dropdown">
             <button
               id="dropdown-btn"
-              class="flex justify-between items-center px-xs py-1 text-white bg-bcg-secondary rounded-md gap-m text-2xs font-special"
+              class="flex justify-between items-center px-xs py-1 text-white bg-bcg-secondary rounded-md gap-m text-2xs font-special md:text-xs hover:"
             >
               <span>Newest</span
               ><i class="fa-sharp fa-solid fa-chevron-down"></i>
             </button>
           </div>
         </div>
-        <div id="listings"></div>
+        <div
+          id="listings"
+          class="mt-m grid grid-cols-1 gap-s xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-l"
+        ></div>
       </div>
     </main>
   </body>
