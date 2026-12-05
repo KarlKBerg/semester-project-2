@@ -1,6 +1,7 @@
 import { getToken, removeToken } from "../storage/storage.js";
 const API_KEY = "163144e0-28b1-43f5-b65e-a87870a9474e";
 export const BASE_URL = "https://v2.api.noroff.dev/";
+
 async function apiClient(endpoint, options = {}) {
   const { body, ...customOptions } = options;
   const accessToken = getToken();
@@ -35,10 +36,10 @@ async function apiClient(endpoint, options = {}) {
     throw new Error(errorData.errors?.[0]?.message || "An API error occured");
   }
 
-  if (response - status === 204) {
+  if (response.status === 204) {
     return null;
   }
-  return await response.json;
+  return await response.json();
 }
 
 export const get = (endpoint) => apiClient(endpoint);
