@@ -21,7 +21,7 @@ export function renderListing(listing, containerId) {
     listingImg.src = fallbackImg;
   };
   listingImg.src = listing.media?.[0]?.url || fallbackImg;
-  listingImg.alt = listing.media[0].alt;
+  listingImg.alt = listing.media?.[0]?.alt;
   listingImg.classList.add(
     "rounded-t-md",
     "w-full",
