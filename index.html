@@ -82,14 +82,16 @@
           >
             All listings
           </h2>
-          <div id="sort-dropdown">
-            <button
-              id="dropdown-btn"
-              class="flex justify-between items-center px-xs py-1 text-white bg-bcg-secondary rounded-md gap-m text-2xs font-special md:text-xs hover:"
-            >
-              <span>Newest</span
-              ><i class="fa-sharp fa-solid fa-chevron-down"></i>
-            </button>
+          <div
+            id="sort-select"
+            class="flex w-fit items-center px-xs py-1 text-white bg-bcg-secondary rounded-md gap-m text-2xs font-special md:text-xs"
+          >
+            <select name="sort-by" id="sort-by">
+              <option value="date-asc">Date: Ascending</option>
+              <option value="date-desc">Date: Decending</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
           </div>
         </div>
         <div
