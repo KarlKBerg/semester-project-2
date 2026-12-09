@@ -5,8 +5,9 @@ import { checkTime } from "../utils/dateCalculator.js";
 export async function renderAllListings() {
   try {
     const container = document.getElementById("listings");
-    const listings = await getListings(listingsToShow.count);
     if (!container) return;
+    const listings = await getListings(listingsToShow.count);
+
     container.innerHTML = "";
     listings.forEach((listing) => {
       renderListing(listing, "listings");
@@ -18,11 +19,12 @@ export async function renderAllListings() {
 export async function renderNewListings() {
   try {
     const container = document.getElementById("new-listings");
-    const listings = await getListings(4);
     if (!container) return;
+    const listings = await getListings(4);
+
     container.innerHTML = "";
     listings.forEach((listing) => {
-      renderListing(listing, "container");
+      renderListing(listing, "new-listings");
     });
   } catch (error) {
     console.log(error);
@@ -32,18 +34,17 @@ export async function renderNewListings() {
 export async function renderEndingSoonListings() {
   try {
     const container = document.getElementById("ending-soon");
-    const listings = await getListings(4);
     if (!container) return;
+    const listings = await getListings(4, "endsAt", "asc");
+
     container.innerHTML = "";
-    const endsSoon = [];
-    listings.forEach((listing) => {
-      if (checkTime(listing.endsAt)) {
-        endsSoon.push(listing);
-        console.log(endsSoon);
-      }
-    });
+    const endsSoon = listings.filter((listing) => checkTime(listing.endsAt));
+
+    if (endsSoon.length === 0) {
+      container.textContent = "No listings ending within an hour!";
+    }
     endsSoon.forEach((endingListing) => {
-      renderListing(endingListing, "container");
+      renderListing(endingListing, "ending-soon");
     });
   } catch (error) {
     console.log(error);
