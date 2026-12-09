@@ -1,10 +1,16 @@
-import { renderListings } from "./components/listingsController.js";
+import {
+  renderAllListings,
+  renderEndingSoonListings,
+  renderNewListings,
+} from "./components/listingsController.js";
 import { mobileMenuController } from "./components/MobileMenuController.js";
 import { listingsToShow } from "./services/listingService.js";
-renderListings();
+renderAllListings();
+renderEndingSoonListings();
+renderNewListings();
 mobileMenuController();
 
 document.getElementById("load-more-btn").addEventListener("click", () => {
   listingsToShow.count += 4;
-  renderListings();
+  renderAllListings();
 });
