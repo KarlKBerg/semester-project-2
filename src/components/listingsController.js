@@ -20,7 +20,7 @@ export async function renderNewListings() {
   try {
     const container = document.getElementById("new-listings");
     if (!container) return;
-    const listings = await getListings(4);
+    const listings = await getListings(4, "created", "desc");
 
     container.innerHTML = "";
     listings.forEach((listing) => {
