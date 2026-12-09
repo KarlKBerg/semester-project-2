@@ -1,24 +1,15 @@
 export function dateCalculator(endsAt) {
-  const expDate = new Date(endsAt);
-  const currentDate = new Date();
+  const diffInMs = new Date(endsAt) - new Date();
 
-  const diffInMs = expDate - currentDate;
+  if (diffInMs <= 0) return "ended";
 
-  const absoluteDiffMs = Math.abs(diffInMs);
+  const days = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diffInMs / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diffInMs / (1000 * 60)) % 60);
 
-  const days = Math.floor(absoluteDiffMs / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((absoluteDiffMs / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((absoluteDiffMs / (1000 * 60)) % 60);
-  let remainingTime = `${days}d ${hours}h ${minutes}m`;
-  if (days <= 0) {
-    remainingTime = `${hours}h ${minutes}m`;
-  } else if (hours <= 0) {
-    remainingTime = `${minutes}m`;
-  } else {
-    `${days}d ${hours}h ${minutes}m`;
-  }
-
-  return remainingTime;
+  if (days > 0) return `${days}d ${hours}h ${minutes}m`;
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  return `${minutes}m`;
 }
 
 export function checkTime(endsAt) {
