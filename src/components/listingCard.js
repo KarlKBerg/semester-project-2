@@ -68,7 +68,12 @@ export function renderListing(listing, containerId) {
 
   const listingDesc = document.createElement("p");
   listingDesc.textContent = listing.description;
-  listingDesc.classList.add("text-2xs", "font-body", "break-words", "md:xs");
+  listingDesc.classList.add(
+    "text-2xs",
+    "font-body",
+    "break-words",
+    "md:text-xs",
+  );
 
   const listingDetails = document.createElement("div");
   listingDetails.classList.add(
@@ -81,7 +86,7 @@ export function renderListing(listing, containerId) {
   );
 
   const currentBid = document.createElement("span");
-  currentBid.textContent = "4 Credits";
+  currentBid.textContent = listing._count.bids;
 
   const timeRemaining = document.createElement("span");
   timeRemaining.textContent = dateCalculator(listing.endsAt);
