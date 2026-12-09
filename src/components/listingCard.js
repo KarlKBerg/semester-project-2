@@ -39,6 +39,7 @@ export function renderListing(listing, containerId) {
     "pb-xs",
     "md:pb-s",
     "md:px-s",
+    "flex-1",
   );
 
   const listingProfile = document.createElement("div");
@@ -83,10 +84,11 @@ export function renderListing(listing, containerId) {
     "flex",
     "justify-between",
     "md:text-s",
+    "mt-auto",
   );
 
   const currentBid = document.createElement("span");
-  currentBid.textContent = listing._count.bids;
+  currentBid.textContent = `Credits: ${listing._count.bids}`;
 
   const timeRemaining = document.createElement("span");
   timeRemaining.textContent = dateCalculator(listing.endsAt);
