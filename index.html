@@ -65,7 +65,7 @@
         <i class="fa-sharp-duotone fa-regular fa-bars"></i>
       </button>
       <nav class="hidden text-white font-special text-m font-semibold xs:block">
-        <a href="login.html">Log in</a>
+        <a class="hover:text-hover" href="login.html">Log in</a>
       </nav>
     </header>
     <div
@@ -252,7 +252,105 @@
           class="mt-m grid grid-cols-1 gap-s xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-l"
         ></div>
       </div>
-      <footer></footer>
+      <footer class="flex flex-col py-xl bg-bcg-secondary md:py-2xl md:px-2xl">
+        <div
+          id="footer-container"
+          class="flex flex-col items-center text-white md:flex-row md:justify-between md:items-center"
+        >
+          <a
+            href="index.html"
+            id="logo"
+            class="flex gap-xs items-center text-white"
+          >
+            <svg
+              class="w-25 h-auto fill-white"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              viewBox="0 0 455 455"
+              xml:space="preserve"
+            >
+              <g id="SVGRepo_bgCarrier" stroke-width="0" />
+
+              <g
+                id="SVGRepo_tracerCarrier"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <g id="SVGRepo_iconCarrier">
+                <g>
+                  <polygon
+                    points="266.498,191.677 305.833,220.011 334.904,199.072 266.503,125.164 198.102,199.072 227.168,220.01 "
+                  />
+                  <polygon
+                    points="355.435,221.256 305.833,256.983 266.499,228.65 231.121,254.136 301.181,329.836 455,329.836 455,328.836 "
+                  />
+                  <polygon
+                    points="0,329.836 260.305,329.836 130.153,189.205 "
+                  />
+                </g>
+              </g>
+            </svg>
+            <div
+              id="logo-text"
+              class="flex flex-col font-heading font-bold text-l"
+            >
+              <span>Summit</span>
+              <span class="ml-xs text-primary">Auctions</span>
+            </div>
+          </a>
+          <nav
+            id="footer-nav"
+            class="flex flex-col gap-xl md:flex-row md:gap-25 md:text-left"
+          >
+            <div id="navigation">
+              <h2
+                class="font-heading text-xl font-bold text-center mb-s md:text-2xl md:text-left md:mb-l"
+              >
+                Navigation
+              </h2>
+              <ul class="text-center md:text-left">
+                <li class="text-primary hover:text-primary-hover text-s">
+                  <a href="index.html">Home</a>
+                </li>
+              </ul>
+            </div>
+            <div id="profile">
+              <h2
+                class="font-heading text-xl font-bold text-center mb-s md:text-2xl md:text-left md:mb-l"
+              >
+                Profile
+              </h2>
+              <ul class="text-center md:text-left">
+                <li class="text-s mb-m hover:text-hover">
+                  <a href="login.html">Log in</a>
+                </li>
+              </ul>
+            </div>
+            <div id="legal" class="text-center">
+              <h2
+                class="font-heading text-xl font-bold text-center mb-s md:text-2xl md:text-left md:mb-l"
+              >
+                Legal
+              </h2>
+              <ul class="text-center md:text-left">
+                <li class="text-s mb-m hover:text-hover">
+                  <a href="#">Terms of service</a>
+                </li>
+                <li class="text-s mb-m hover:text-hover">
+                  <a href="#">Privacy</a>
+                </li>
+                <li class="text-s mb-m hover:text-hover">
+                  <a href="#">Rules</a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <small class="text-s text-center text-white"
+          >&copy; Summit Auctions 2026</small
+        >
+      </footer>
     </main>
   </body>
 </html>
